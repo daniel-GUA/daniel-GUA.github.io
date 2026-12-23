@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto-apply hub</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1433;--card:#121d47;--line:#24337a;--ink:#eef1ff;--mute:#aab3dd;--b:#3b4fd8;--t:#4fc1c6;--y:#f7e463;--r:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
+h1,h2{font-family:"Red Hat Display",sans-serif;line-height:1.05;margin:0 0 12px}h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:26px;font-weight:800}
+.w{max-width:1100px;margin:auto;padding:0 18px}section{padding:28px 0;border-top:1px solid var(--line)}
+a{color:var(--t)}.m{color:var(--mute);font-size:14px}
+input,select,textarea,button{font:16px "Red Hat Text",sans-serif;border-radius:8px}
+input,select,textarea{background:#0b1433;color:var(--ink);border:1px solid var(--line);padding:10px;width:100%}
+textarea{min-height:100px;resize:vertical}
+button{min-height:44px;padding:0 18px;border:0;background:var(--y);color:#0b1433;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--mute);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hide{display:none!important}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.login{max-width:440px;margin:12vh auto;display:grid;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:24px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.st{background:var(--card);border-radius:12px;padding:12px}.st b{display:block;font:800 28px "Red Hat Display";color:var(--y)}
+.ag{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:820px){.ag{grid-template-columns:minmax(0,1fr)}}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.fl button{min-height:36px}.fl button.on{background:var(--t);color:#0b1433;border-color:var(--t)}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) 110px 120px 150px 44px;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .tt{grid-column:1/-1}}
+.row .tt a{overflow-wrap:anywhere}.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:#24337a;justify-self:start}
+.row select{padding:6px}.x{background:transparent;color:var(--mute);padding:0;font-size:20px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.pg dl{margin:0}.pg dt{color:var(--mute);font-size:13px;margin-top:8px}.pg dd{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<main class="w">
+ <div id="L" class="login card">
+  <h1>Auto-apply hub</h1>
+  <p class="m">Private. Sign in with your email to continue.</p>
+  <form id="lf" style="display:grid;gap:10px">
+   <input id="le" type="email" autocomplete="email" placeholder="Your email" required>
+   <button>Email me a sign-in link</button>
+  </form>
+  <p class="m" id="lm" role="status"></p>
+ </div>
+
+ <div id="A" class="hide">
+  <div class="top"><div><p class="m" id="who"></p><h1>Paste a link. Claude does the rest.</h1></div><button class="g" id="so">Sign out</button></div>
+  <div class="stats"><div class="st"><b id="sT">0</b>tracked</div><div class="st"><b id="sQ">0</b>waiting for Claude</div><div class="st"><b id="sD">0</b>due in 30 days</div></div>
+
+  <section>
+   <h2>Apply to something new</h2>
+   <p class="m">Paste the link and, if you can, the description. Then say <b>“process my queue”</b> in your Claude chat. Claude drafts the letter, fills in the form, and asks you before submitting.</p>
+   <form id="af" class="card" style="display:grid;gap:10px">
+    <div class="ag">
+     <input id="au" placeholder="Application link (https://...)" required>
+     <input id="an" placeholder="Role or programme name">
+     <select id="aty"><option>Job</option><option>Grad school</option><option>Scholarship</option></select>
+     <input id="adl" type="date" aria-label="Deadline">
+    </div>
+    <textarea id="ad" placeholder="Job description or programme requirements (optional)"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button>Queue for Claude</button><span class="m" id="am" role="status"></span></div>
+   </form>
+  </section>
+
+  <section>
+   <h2>Applications</h2>
+   <div class="fl" id="flt"></div>
+   <div class="list" id="list"><div class="card m">Loading…</div></div>
+  </section>
+
+  <section>
+   <h2>Your profile</h2>
+   <div class="pg" id="prof"><div class="card m">Loading…</div></div>
+  </section>
+  <p class="m" style="padding:20px 0 40px">Your data is stored in your own Supabase project and only your signed-in account can read it.</p>
+ </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL_="https://erqtvfdotuscjaxxzdwk.supabase.co",KEY="sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX";
+const sb=supabase.createClient(URL_,KEY);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=["Queued","To prepare","Drafted","Submitted","Interview","Offer","Rejected"];
+const COL={"Queued":"#e8452c","To prepare":"#24337a","Drafted":"#3b4fd8","Submitted":"#4fc1c6","Interview":"#f7e463","Offer":"#7be07b","Rejected":"#8a8fb0"};
+let rows=[],flt="All";
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parse=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+
+$('lf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Sending…';
+ const {error}=await sb.auth.signInWithOtp({email:$('le').value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+ $('lm').textContent=error?('Could not send: '+error.message):'Check your email and click the link to sign in.'};
+$('so').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+$('flt').innerHTML=["All","Queued","Grad school","Scholarship","Job"].map(x=>`<button type="button" class="g${x==flt?' on':''}" data-f="${x}">${x}</button>`).join('');
+$('flt').onclick=e=>{const f=e.target.dataset.f;if(!f)return;flt=f;[...$('flt').children].forEach(b=>b.classList.toggle('on',b.dataset.f==f));draw()};
+
+function draw(){
+ const t=today(),open=r=>!["Submitted","Interview","Offer","Rejected"].includes(r.status),in30=r=>{const d=parse(r.deadline);return d&&d>=t&&(d-t)/864e5<=30&&open(r)};
+ $('sT').textContent=rows.length;$('sQ').textContent=rows.filter(r=>r.status=='Queued').length;$('sD').textContent=rows.filter(in30).length;
+ const v=rows.filter(r=>flt=="All"||(flt=="Queued"?r.status=="Queued":r.type==flt)).sort((a,b)=>(a.deadline||'9')<(b.deadline||'9')?-1:1);
+ if(!v.length){$('list').innerHTML='<div class="card m">Nothing here yet. Paste a link above.</div>';return}
+ $('list').innerHTML=v.map(r=>{const d=parse(r.deadline),u=/^https:\/\//.test(r.url||'');
+  return `<div class="row" style="border-left-color:${COL[r.status]||'#24337a'}"><div class="tt"><b>${esc(r.title)}</b>${u?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener">Open link</a>`:''}${r.notes?`<div class="m">${esc(r.notes)}</div>`:''}</div>
+  <span class="tag">${esc(r.type)}</span><span class="m">${d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No deadline'}${in30(r)?' <b style="color:#f7e463">· soon</b>':''}</span>
+  <select data-id="${esc(r.id)}" aria-label="Status">${ST.map(s=>`<option${s==r.status?' selected':''}>${s}</option>`).join('')}</select>
+  <button class="x" data-del="${esc(r.id)}" aria-label="Remove">×</button></div>`}).join('');
+}
+async function load(){
+ const {data,error}=await sb.from('applications').select('*');
+ if(error){$('list').innerHTML='<div class="card m">Could not load: '+esc(error.message)+'</div>';return}
+ rows=data;draw();
+}
+async function loadProfile(){
+ const {data}=await sb.from('profile').select('data').maybeSingle();
+ const p=data?.data;
+ if(!p||!Object.keys(p).length){$('prof').innerHTML='<div class="card m">Your profile will appear here once Claude adds it.</div>';return}
+ $('prof').innerHTML=Object.entries(p).map(([sec,items])=>`<dl class="card"><h2 style="font-size:19px">${esc(sec)}</h2>${Object.entries(items).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('');
+}
+$('list').addEventListener('change',async e=>{const id=e.target.dataset.id;if(!id)return;
+ const {error}=await sb.from('applications').update({status:e.target.value}).eq('id',id);
+ const r=rows.find(x=>x.id==id);if(r&&!error)r.status=e.target.value;draw()});
+$('list').addEventListener('click',async e=>{const id=e.target.dataset.del;if(!id)return;
+ const {error}=await sb.from('applications').delete().eq('id',id);if(!error){rows=rows.filter(r=>r.id!=id);draw()}});
+$('af').onsubmit=async e=>{e.preventDefault();const u=$('au').value.trim(),n=$('an').value.trim();
+ const title=n||u.replace(/^https?:\/\/(www\.)?/,'').split(/[/?#]/)[0];
+ const rec={title,url:/^https:\/\//.test(u)?u:null,type:$('aty').value,deadline:$('adl').value||null,status:'Queued',description:$('ad').value.trim().slice(0,20000)||null,notes:'Waiting for Claude. Say "process my queue" in chat.'};
+ $('am').textContent='Saving…';
+ const {data,error}=await sb.from('applications').insert(rec).select().single();
+ if(error){$('am').textContent='Could not save: '+error.message;return}
+ rows.push(data);draw();$('af').reset();$('am').textContent='Queued. Now say “process my queue” in your Claude chat.'};
+
+async function show(session){
+ if(!session){$('L').classList.remove('hide');$('A').classList.add('hide');return}
+ $('L').classList.add('hide');$('A').classList.remove('hide');$('who').textContent='Signed in as '+session.user.email;
+ load();loadProfile();
+}
+sb.auth.getSession().then(({data})=>show(data.session));
+sb.auth.onAuthStateChange((_e,s)=>show(s));
+}
+</script>
+</body></html>

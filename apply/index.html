@@ -1,144 +1,312 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auto-apply hub</title>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1130">
 <meta name="robots" content="noindex,nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<title>Auto-apply</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1433;--card:#121d47;--line:#24337a;--ink:#eef1ff;--mute:#aab3dd;--b:#3b4fd8;--t:#4fc1c6;--y:#f7e463;--r:#e8452c}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
-h1,h2{font-family:"Red Hat Display",sans-serif;line-height:1.05;margin:0 0 12px}h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:26px;font-weight:800}
-.w{max-width:1100px;margin:auto;padding:0 18px}section{padding:28px 0;border-top:1px solid var(--line)}
-a{color:var(--t)}.m{color:var(--mute);font-size:14px}
-input,select,textarea,button{font:16px "Red Hat Text",sans-serif;border-radius:8px}
-input,select,textarea{background:#0b1433;color:var(--ink);border:1px solid var(--line);padding:10px;width:100%}
-textarea{min-height:100px;resize:vertical}
-button{min-height:44px;padding:0 18px;border:0;background:var(--y);color:#0b1433;font-weight:600;cursor:pointer}
-button.g{background:transparent;color:var(--mute);border:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.hide{display:none!important}
-.card{background:var(--card);border-radius:14px;padding:18px}
-.login{max-width:440px;margin:12vh auto;display:grid;gap:12px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:24px 0 8px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.st{background:var(--card);border-radius:12px;padding:12px}.st b{display:block;font:800 28px "Red Hat Display";color:var(--y)}
-.ag{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:820px){.ag{grid-template-columns:minmax(0,1fr)}}
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.fl button{min-height:36px}.fl button.on{background:var(--t);color:#0b1433;border-color:var(--t)}
-.list{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:minmax(0,2fr) 110px 120px 150px 44px;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
-@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .tt{grid-column:1/-1}}
-.row .tt a{overflow-wrap:anywhere}.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:#24337a;justify-self:start}
-.row select{padding:6px}.x{background:transparent;color:var(--mute);padding:0;font-size:20px}
-.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.pg dl{margin:0}.pg dt{color:var(--mute);font-size:13px;margin-top:8px}.pg dd{margin:0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+:root{
+ --navy:#0A1130;--blue:#4152E6;--blue1:#ECEEFD;--teal:#2FB8A6;--yellow:#FFD84A;--yellow1:#FFF5D1;--red:#EF5A3C;--green:#1F9D6B;--green1:#DDF4E9;
+ --g50:#F4F5FA;--g200:#E6E8F1;--g500:#5E6487;
+ --grad:linear-gradient(140deg,#0A1130 0%,#1E2A86 58%,#4152E6 100%);
+ --card-shadow:0 1px 2px rgba(10,17,48,.05),0 8px 24px -8px rgba(10,17,48,.08);
+ --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:400 15px/1.52 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--navy);background:var(--g50);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.display{font-size:34px;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:0}
+.t1{font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.025em;margin:0}
+.t2{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.015em;margin:0}
+.hl{font-size:16px;font-weight:600;line-height:1.35}
+.cap{font-size:13px;font-weight:500;line-height:1.4;color:var(--g500)}
+.over{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g500)}
+.app{max-width:480px;margin:0 auto;min-height:100dvh}
+.screen{padding:20px 16px calc(120px + var(--safe));display:none;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:flex;flex-direction:column;gap:22px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.grow{flex:1}
+.card{background:#fff;border-radius:20px;box-shadow:var(--card-shadow);border:1px solid rgba(10,17,48,.05);padding:16px}
+.stack{display:flex;flex-direction:column;gap:8px}.hide{display:none!important}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em}.brand img{width:32px;height:32px}
+.iconbtn{width:40px;height:40px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:var(--card-shadow)}
+.avatar{width:40px;height:40px;border-radius:20px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-weight:700;font-size:14px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:var(--grad);color:#fff;border-radius:28px;padding:20px;position:relative;overflow:hidden;box-shadow:0 12px 28px -6px rgba(42,59,181,.35);cursor:pointer}
+.hero .deco{position:absolute;right:-30px;top:-30px;width:170px;opacity:.1;transform:rotate(-12deg);pointer-events:none}
+.hero .over{color:var(--yellow);display:flex;gap:6px;align-items:center}
+.hero .sub{opacity:.72;margin:6px 0 16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.steps i{height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.steps i.on{background:var(--yellow)}
+.steplbl{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;font-weight:500;opacity:.65;margin-top:6px}.steplbl span:last-child{text-align:right}
+.heroft{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:16px;font-weight:600;font-size:15px;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn.y{background:var(--yellow);color:var(--navy)}.btn.n{background:var(--navy);color:#fff}.btn.w{background:#fff;color:var(--navy);box-shadow:var(--card-shadow)}
+.btn.full{width:100%;min-height:54px;font-size:16px}.btn[disabled]{opacity:.5}
+.bar{display:flex;gap:4px;height:10px}.bar i{border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:500}.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:4px;display:inline-block}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--card-shadow);border:1px solid rgba(10,17,48,.05);cursor:pointer;width:100%;text-align:left;transition:transform .12s}
+.li:active{transform:scale(.985)}.li.need{border:1.5px solid var(--yellow)}
+.tile{width:48px;height:52px;border-radius:12px;background:var(--g50);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.tile.hot{background:var(--yellow1)}
+.tile b{font-size:20px;font-weight:700;line-height:1}.tile small{font-size:10px;font-weight:700;color:var(--g500);letter-spacing:.06em;text-transform:uppercase}
+.li .t{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .chev{color:var(--g500)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{background:#fff;border-radius:12px;padding:9px 4px;font-weight:600;font-size:13px;box-shadow:var(--card-shadow);display:flex;gap:6px;justify-content:center}
+.seg button em{font-style:normal;color:var(--g500)}.seg button.on{background:var(--navy);color:#fff}.seg button.on em{color:var(--yellow)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 14px;box-shadow:var(--card-shadow);color:var(--g500)}
+.search input{border:0;outline:0;background:none;flex:1;height:48px;font-size:16px;color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.field{background:var(--g50);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;width:100%;font-size:16px;outline:0}
+.field:focus{border-color:var(--blue);background:#fff}textarea.field{min-height:110px;resize:vertical}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice button{padding:12px 6px;border-radius:12px;background:var(--g50);font-weight:600;font-size:14px}.choice button.on{background:var(--navy);color:#fff}
+.linkbox{background:var(--g50);border:1.5px solid var(--blue);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.linkbox input{border:0;background:none;outline:0;font-size:17px;font-weight:500;width:100%}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--safe));width:min(448px,calc(100% - 32px));height:64px;border-radius:28px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 10px 30px -6px rgba(10,17,48,.45);z-index:10}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,.55);font-size:10px;font-weight:700}
+.tabbar button.on{color:var(--yellow)}.tabbar .plus{width:48px;height:48px;border-radius:24px;background:var(--yellow);color:var(--navy);display:grid;place-items:center}.tabbar .plus svg{width:24px;height:24px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-weight:600}
+.count{background:var(--yellow1);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}.count b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tl{display:flex;flex-direction:column;gap:14px}
+.bub{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--g50);border:1.5px solid var(--g200)}
+.bub.done{background:var(--teal);border:0;color:#fff}.bub.now{background:var(--yellow);border:0;color:var(--navy)}.bub svg{width:14px;height:14px}
+.actionbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:#fff;border-top:1px solid var(--g200);padding:16px 16px calc(16px + var(--safe));display:flex;flex-direction:column;gap:6px;z-index:11}
+.letter{white-space:pre-wrap}.letter.clamp{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.qa{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--g200)}.qa:first-of-type{border-top:0}
+.auth{min-height:100dvh;background:var(--grad);color:#fff;padding:96px 24px calc(32px + var(--safe));display:flex;flex-direction:column;gap:16px;max-width:480px;margin:0 auto}
+body.signedout{background:#0A1130}
+.auth .logo{width:72px;height:72px;filter:drop-shadow(0 10px 30px rgba(255,216,74,.25))}
+.auth .sub{opacity:.72;font-size:16px}.auth .spacer{flex:1;min-height:60px}
+.auth .em{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:0 16px}
+.auth .em input{flex:1;height:56px;border:0;background:none;outline:0;color:#fff;font-size:16px}.auth .em input::placeholder{color:rgba(255,255,255,.5)}
+.auth .note{text-align:center;font-size:13px;opacity:.6}
+.splash{position:fixed;inset:0;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;z-index:50;transition:opacity .5s}
+.splash img{width:104px;filter:drop-shadow(0 16px 48px rgba(255,216,74,.3))}.splash.gone{opacity:0;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;padding:28px 16px;color:var(--g500)}
+.success-check{width:96px;height:96px;border-radius:48px;background:var(--teal);display:grid;place-items:center;color:#fff;box-shadow:0 12px 32px rgba(47,184,166,.35);margin:60px auto 0}.success-check svg{width:44px;height:44px;stroke-width:2.5}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><img src="logo.svg" alt=""><div class="t1" style="color:#fff">Auto-apply</div><div style="opacity:.7">Paste a link. Claude does the rest.</div></div>
 
-<main class="w">
- <div id="L" class="login card">
-  <h1>Auto-apply hub</h1>
-  <p class="m">Private. Sign in with your email to continue.</p>
-  <form id="lf" style="display:grid;gap:10px">
-   <input id="le" type="email" autocomplete="email" placeholder="Your email" required>
-   <button>Email me a sign-in link</button>
+<section class="auth hide" id="auth">
+ <img class="logo" src="logo.svg" alt="Auto-apply logo">
+ <h1 class="display" style="color:#fff">Paste a link.<br>Claude does the rest.</h1>
+ <p class="sub" style="margin:0">Your private hub for grad school and job applications.</p>
+ <div class="spacer"></div>
+ <form id="lf" class="stack" style="gap:12px">
+  <label class="em"><svg class="i" viewBox="0 0 24 24" style="opacity:.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><input id="le" type="email" autocomplete="email" placeholder="Your email" required aria-label="Email"></label>
+  <button class="btn y full" id="lb">Email me a sign-in link</button>
+ </form>
+ <p class="note" id="lm" role="status">No password. The link keeps you signed in on this device.</p>
+</section>
+
+<div class="app hide" id="app">
+ <section class="screen" id="v-home">
+  <div class="row between"><div class="brand"><img src="logo.svg" alt="">Auto-apply</div><div class="row" style="gap:10px"><button class="iconbtn" id="out" title="Sign out" aria-label="Sign out"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button><div class="avatar">DA</div></div></div>
+  <div><div class="cap" id="today"></div><h1 class="t1" id="greet">Hello, Daniel</h1></div>
+  <div id="hero"></div>
+  <div class="card stack" style="gap:12px" id="pipe"></div>
+  <div class="row between"><h2 class="t2">Coming up</h2><a href="#apps" class="hl" style="font-size:14px">See all</a></div>
+  <div class="stack" id="upcoming"></div>
+ </section>
+
+ <section class="screen" id="v-apps">
+  <h1 class="t1">Applications</h1>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search programmes and jobs" aria-label="Search"></label>
+  <div class="seg" id="seg"></div>
+  <div class="stack" style="gap:18px" id="groups"></div>
+ </section>
+
+ <section class="screen" id="v-detail"></section>
+ <section class="screen" id="v-review"></section>
+ <section class="screen" id="v-sent"></section>
+
+ <section class="screen" id="v-add" style="background:#fff;min-height:100dvh">
+  <div class="row between"><a href="#home" class="cap" style="font-size:15px">Cancel</a><span class="hl" style="font-weight:700">New application</span><span style="width:44px"></span></div>
+  <form id="af" class="stack" style="gap:18px">
+   <div class="linkbox">
+    <div class="row" style="gap:8px;color:var(--blue)"><svg class="i" viewBox="0 0 24 24" style="width:18px"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="hl" style="font-size:13px">Application link</span></div>
+    <input id="au" inputmode="url" placeholder="https://…" required aria-label="Application link">
+    <button type="button" class="btn w" id="paste" style="min-height:38px;align-self:flex-start;font-size:13px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:16px"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste from clipboard</button>
+   </div>
+   <div class="stack"><span class="over">Role or programme</span><input class="field" id="an" placeholder="e.g. Graduate Engineer, Siemens Energy"></div>
+   <div class="stack"><span class="over">Type</span><div class="choice" id="aty"><button type="button" class="on">Job</button><button type="button">Grad school</button><button type="button">Scholarship</button></div></div>
+   <div class="stack"><span class="over">Deadline</span><input class="field" id="adl" type="date"></div>
+   <div class="stack"><span class="over">Notes for Claude (optional)</span><textarea class="field" id="ad" placeholder="Paste the job description, or tell Claude what to stress"></textarea></div>
+   <button class="btn n full"><svg class="i" viewBox="0 0 24 24" style="color:var(--yellow)"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>Queue for Claude</button>
+   <p class="cap" style="text-align:center;margin:0">Nothing is submitted until you approve it</p>
   </form>
-  <p class="m" id="lm" role="status"></p>
- </div>
+ </section>
 
- <div id="A" class="hide">
-  <div class="top"><div><p class="m" id="who"></p><h1>Paste a link. Claude does the rest.</h1></div><button class="g" id="so">Sign out</button></div>
-  <div class="stats"><div class="st"><b id="sT">0</b>tracked</div><div class="st"><b id="sQ">0</b>waiting for Claude</div><div class="st"><b id="sD">0</b>due in 30 days</div></div>
+ <section class="screen" id="v-profile"></section>
 
-  <section>
-   <h2>Apply to something new</h2>
-   <p class="m">Paste the link and, if you can, the description. Then say <b>“process my queue”</b> in your Claude chat. Claude drafts the letter, fills in the form, and asks you before submitting.</p>
-   <form id="af" class="card" style="display:grid;gap:10px">
-    <div class="ag">
-     <input id="au" placeholder="Application link (https://...)" required>
-     <input id="an" placeholder="Role or programme name">
-     <select id="aty"><option>Job</option><option>Grad school</option><option>Scholarship</option></select>
-     <input id="adl" type="date" aria-label="Deadline">
-    </div>
-    <textarea id="ad" placeholder="Job description or programme requirements (optional)"></textarea>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button>Queue for Claude</button><span class="m" id="am" role="status"></span></div>
-   </form>
-  </section>
-
-  <section>
-   <h2>Applications</h2>
-   <div class="fl" id="flt"></div>
-   <div class="list" id="list"><div class="card m">Loading…</div></div>
-  </section>
-
-  <section>
-   <h2>Your profile</h2>
-   <div class="pg" id="prof"><div class="card m">Loading…</div></div>
-  </section>
-  <p class="m" style="padding:20px 0 40px">Your data is stored in your own Supabase project and only your signed-in account can read it.</p>
- </div>
-</main>
+ <nav class="tabbar" id="tabbar">
+  <button data-go="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</button>
+  <button data-go="apps"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Applications</button>
+  <button data-go="add" class="plus" aria-label="Add application"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button data-go="profile"><svg class="i" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+ </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-const URL_="https://erqtvfdotuscjaxxzdwk.supabase.co",KEY="sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX";
-const sb=supabase.createClient(URL_,KEY);
-const $=i=>document.getElementById(i);
+const sb=supabase.createClient("https://erqtvfdotuscjaxxzdwk.supabase.co","sb_publishable_f-zerfCigMsEYLvlCn2DPQ__LUOX1wX");
+const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST=["Queued","To prepare","Drafted","Submitted","Interview","Offer","Rejected"];
-const COL={"Queued":"#e8452c","To prepare":"#24337a","Drafted":"#3b4fd8","Submitted":"#4fc1c6","Interview":"#f7e463","Offer":"#7be07b","Rejected":"#8a8fb0"};
-let rows=[],flt="All";
+const I={chev:'<path d="m9 18 6-6-6-6"/>',back:'<path d="m15 18-6-6 6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>'};
+const ic=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" style="${st}">${I[n]}</svg>`;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const parse=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const daysLeft=r=>{const d=parse(r.deadline);return d?Math.round((d-today())/864e5):null};
+const fmt=s=>{const d=parse(s);return d?`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`:'No deadline'};
+const DONE=['Submitted','Interview','Offer','Rejected'];
+const STAGE={'To prepare':0,'Queued':1,'Claude working':1,'Drafted':2,'Ready for review':2,'Approved':3,'Submitted':4,'Interview':4,'Offer':4,'Rejected':4};
+let rows=[],profile={},user=null,filter='all',q='';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)};
+const short=t=>String(t||'').split(' – ')[0];
+const rest=t=>String(t||'').includes(' – ')?String(t).split(' – ').slice(1).join(' – '):'';
+const tile=r=>{const d=parse(r.deadline),n=daysLeft(r);return `<div class="tile ${n!=null&&n<=14&&!DONE.includes(r.status)?'hot':''}"><small>${d?MON[d.getMonth()]:'TBC'}</small><b>${d?d.getDate():'–'}</b></div>`};
+const STXT={'Queued':'queued for Claude','Claude working':'Claude is working on it','Ready for review':'draft ready for you','Approved':'approved, Claude is submitting','Submitted':'submitted','Interview':'interview stage','Offer':'offer','Rejected':'not successful','To prepare':'preparing','Drafted':'drafted'};
+const sub=r=>{const n=daysLeft(r);const when=n==null?'no deadline':n<0?'deadline passed':n===0?'due today':`${n} day${n===1?'':'s'} left`;return `${esc(r.type)} · ${STXT[r.status]||esc(r.status)}${DONE.includes(r.status)?'':' · '+when}`};
+const li=r=>`<button class="li ${r.status==='Ready for review'?'need':''}" data-id="${esc(r.id)}">${tile(r)}<div class="grow"><div class="t">${esc(short(r.title))}</div><div class="cap">${sub(r)}</div></div><span class="chev">${ic('chev','width:18px')}</span></button>`;
+const byDeadline=(a,b)=>(a.deadline||'9999')<(b.deadline||'9999')?-1:1;
 
-$('lf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Sending…';
- const {error}=await sb.auth.signInWithOtp({email:$('le').value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
- $('lm').textContent=error?('Could not send: '+error.message):'Check your email and click the link to sign in.'};
-$('so').onclick=async()=>{await sb.auth.signOut();location.reload()};
+const views=['home','apps','detail','review','sent','add','profile'];
+function route(){if(!user)return;const h=location.hash.slice(1)||'home';const i=h.indexOf('-');let v=i<0?h:h.slice(0,i),id=i<0?null:h.slice(i+1);if(!views.includes(v))v='home';
+ views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ $('#tabbar').classList.toggle('hide',['detail','review','sent','add'].includes(v));
+ document.querySelectorAll('#tabbar [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+ ({home:drawHome,apps:drawApps,detail:()=>drawDetail(id),review:()=>drawReview(id),sent:()=>drawSent(id),profile:drawProfile,add:()=>{}})[v]();
+ scrollTo(0,0);}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go;return}const r=e.target.closest('.li[data-id]');if(r){location.hash='detail-'+r.dataset.id;return}const h=e.target.closest('[data-hero]');if(h)location.hash='detail-'+h.dataset.hero});
 
-$('flt').innerHTML=["All","Queued","Grad school","Scholarship","Job"].map(x=>`<button type="button" class="g${x==flt?' on':''}" data-f="${x}">${x}</button>`).join('');
-$('flt').onclick=e=>{const f=e.target.dataset.f;if(!f)return;flt=f;[...$('flt').children].forEach(b=>b.classList.toggle('on',b.dataset.f==f));draw()};
+function drawHome(){
+ const d=new Date();$('#today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const hr=d.getHours();$('#greet').textContent=(hr<12?'Morning':hr<17?'Afternoon':'Evening')+', Daniel';
+ const open=rows.filter(r=>!DONE.includes(r.status)).sort(byDeadline);
+ const next=rows.find(r=>r.status==='Ready for review')||open[0];
+ if(next){const st=STAGE[next.status]??0,n=daysLeft(next);
+  $('#hero').innerHTML=`<div class="hero" data-hero="${esc(next.id)}"><img class="deco" src="logo.svg" alt=""><div class="over">${ic('spark','width:14px;height:14px')} Next up · ${esc(next.status==='Ready for review'?'Draft ready':next.status)}</div>
+  <h2 class="display" style="color:#fff;margin-top:10px">${esc(short(next.title))}</h2><div class="sub">${esc(rest(next.title)||next.type)}</div>
+  <div class="steps">${[1,2,3,4].map(i=>`<i class="${st>=i?'on':''}"></i>`).join('')}</div><div class="steplbl"><span>Queued</span><span>Drafted</span><span>Approved</span><span>Submitted</span></div>
+  <div class="heroft"><div><div class="t2" style="color:#fff">${n==null?'No deadline':n<0?'Deadline passed':n+' days left'}</div><div style="font-size:12px;opacity:.6">${next.deadline?'Closes '+fmt(next.deadline):'Add a deadline'}</div></div>
+  <button class="btn y" data-go="${next.status==='Ready for review'?'review':'detail'}-${esc(next.id)}">${next.status==='Ready for review'?'Review draft':'Open'}</button></div></div>`;
+ } else $('#hero').innerHTML=`<div class="hero"><img class="deco" src="logo.svg" alt=""><div class="over">${ic('spark','width:14px;height:14px')} Get started</div><h2 class="t1" style="color:#fff;margin:10px 0 16px">Add your first link</h2><button class="btn y" data-go="add">Add a link</button></div>`;
+ const c={q:rows.filter(r=>['Queued','Claude working'].includes(r.status)).length,r:rows.filter(r=>['Ready for review','Approved'].includes(r.status)).length,p:rows.filter(r=>['To prepare','Drafted'].includes(r.status)).length,s:rows.filter(r=>DONE.includes(r.status)).length};
+ $('#pipe').innerHTML=`<div class="row between"><span class="t2" style="font-size:17px">Your pipeline</span><span class="cap">${rows.length} total</span></div>
+ <div class="bar">${[[c.q,'var(--red)'],[c.r,'var(--yellow)'],[c.p,'var(--g200)'],[c.s,'var(--teal)']].filter(x=>x[0]).map(([v,col])=>`<i style="flex:${v};background:${col}"></i>`).join('')||'<i style="flex:1;background:var(--g200)"></i>'}</div>
+ <div class="legend"><span><i class="dot" style="background:var(--red)"></i>${c.q} queued</span><span><i class="dot" style="background:var(--yellow)"></i>${c.r} to review</span><span><i class="dot" style="background:var(--g200)"></i>${c.p} preparing</span><span><i class="dot" style="background:var(--teal)"></i>${c.s} submitted</span></div>`;
+ const up=open.filter(r=>r!==next).slice(0,4);
+ $('#upcoming').innerHTML=up.length?up.map(li).join(''):'<div class="card empty">Nothing else coming up.</div>';
+}
 
-function draw(){
- const t=today(),open=r=>!["Submitted","Interview","Offer","Rejected"].includes(r.status),in30=r=>{const d=parse(r.deadline);return d&&d>=t&&(d-t)/864e5<=30&&open(r)};
- $('sT').textContent=rows.length;$('sQ').textContent=rows.filter(r=>r.status=='Queued').length;$('sD').textContent=rows.filter(in30).length;
- const v=rows.filter(r=>flt=="All"||(flt=="Queued"?r.status=="Queued":r.type==flt)).sort((a,b)=>(a.deadline||'9')<(b.deadline||'9')?-1:1);
- if(!v.length){$('list').innerHTML='<div class="card m">Nothing here yet. Paste a link above.</div>';return}
- $('list').innerHTML=v.map(r=>{const d=parse(r.deadline),u=/^https:\/\//.test(r.url||'');
-  return `<div class="row" style="border-left-color:${COL[r.status]||'#24337a'}"><div class="tt"><b>${esc(r.title)}</b>${u?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener">Open link</a>`:''}${r.notes?`<div class="m">${esc(r.notes)}</div>`:''}</div>
-  <span class="tag">${esc(r.type)}</span><span class="m">${d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'No deadline'}${in30(r)?' <b style="color:#f7e463">· soon</b>':''}</span>
-  <select data-id="${esc(r.id)}" aria-label="Status">${ST.map(s=>`<option${s==r.status?' selected':''}>${s}</option>`).join('')}</select>
-  <button class="x" data-del="${esc(r.id)}" aria-label="Remove">×</button></div>`}).join('');
+const SEGS=[['all','All',()=>true],['queued','Queued',r=>['Queued','Claude working'].includes(r.status)],['review','Review',r=>['Ready for review','Approved'].includes(r.status)],['sent','Sent',r=>DONE.includes(r.status)]];
+function drawApps(){
+ $('#seg').innerHTML=SEGS.map(([k,l,f])=>`<button class="${filter===k?'on':''}" data-seg="${k}">${l}<em>${rows.filter(f).length}</em></button>`).join('');
+ const f=SEGS.find(s=>s[0]===filter)[2];const list=rows.filter(f).filter(r=>!q||(r.title+' '+r.type).toLowerCase().includes(q)).sort(byDeadline);
+ const G=[['Needs you',r=>r.status==='Ready for review'],['With Claude',r=>['Queued','Claude working','Approved'].includes(r.status)],['Preparing',r=>['To prepare','Drafted'].includes(r.status)],['Submitted',r=>DONE.includes(r.status)]];
+ const html=G.map(([n,t])=>{const g=list.filter(t);return g.length?`<div class="stack"><div class="over">${n}</div>${g.map(li).join('')}</div>`:''}).join('');
+ $('#groups').innerHTML=html||'<div class="card empty">No applications here yet.</div>';
 }
-async function load(){
- const {data,error}=await sb.from('applications').select('*');
- if(error){$('list').innerHTML='<div class="card m">Could not load: '+esc(error.message)+'</div>';return}
- rows=data;draw();
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){filter=b.dataset.seg;drawApps()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();drawApps()});
+
+function drawDetail(id){const r=rows.find(x=>x.id===id);const v=$('#v-detail');if(!r){v.innerHTML='<a class="back" href="#apps">'+ic('back','width:18px')+'Applications</a><div class="card empty">Not found.</div>';return}
+ const n=daysLeft(r),st=STAGE[r.status]??0,review=r.status==='Ready for review';
+ const steps=[['Queued',1],['Claude drafted',2],['Your review',3],['Submitted',4]];
+ const ev=Array.isArray(r.events)?r.events:[];
+ v.innerHTML=`<a class="back" href="#apps">${ic('back','width:18px')}Applications</a>
+ <div class="stack"><div class="chips"><span class="pill">${esc(r.type)}</span><span class="pill">${esc(r.status)}</span></div><h1 class="display">${esc(short(r.title))}</h1>${rest(r.title)?`<div class="cap" style="font-size:15px">${esc(rest(r.title))}</div>`:''}</div>
+ ${r.deadline?`<div class="count"><b>${n<0?0:n}</b><div><div class="hl">${n<0?'deadline passed':'days left'}</div><div class="cap" style="color:var(--navy)">Closes ${fmt(r.deadline)}</div></div></div>`:''}
+ <div class="card"><div class="over" style="margin-bottom:14px">Progress</div><div class="tl">${steps.map(([l,i])=>{const now=(i===3&&review)||(st===i-1&&i!==3&&!review&&st<4&&i===st+1&&false);const done=st>=i&&!(i===3&&review);const cls=done?'done':now?'now':'';return `<div class="row"><span class="bub ${cls}">${done?ic('check'):now?ic('spark'):''}</span><span class="grow hl" style="${done||now?'':'color:var(--g500);font-weight:500'}">${l}</span></div>`}).join('')}</div></div>
+ ${r.change_request&&r.status==='Queued'?`<div class="card stack"><div class="over">Changes you asked for</div><div>${esc(r.change_request)}</div></div>`:''}
+ ${r.notes?`<div class="card stack"><div class="over">Notes</div><div>${esc(r.notes)}</div></div>`:''}
+ ${r.description?`<div class="card stack"><div class="over">Description</div><div class="letter clamp">${esc(r.description)}</div></div>`:''}
+ ${/^https:\/\//.test(r.url||'')?`<a class="card row" href="${esc(r.url)}" target="_blank" rel="noopener" style="font-weight:600">${ic('link','width:18px')}<span class="grow" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.url.replace(/^https:\/\/(www\.)?/,''))}</span></a>`:''}
+ ${ev.length?`<div class="card stack"><div class="over">Activity</div>${ev.slice().reverse().map(e=>`<div><div>${esc(e.label)}</div><div class="cap">${esc(e.date)}</div></div>`).join('')}</div>`:''}
+ <div class="row" style="gap:8px"><select class="field grow" id="dst" aria-label="Status">${Object.keys(STAGE).map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select><button class="btn w" id="ddel" aria-label="Delete" title="Delete">${ic('trash','width:18px')}</button></div>
+ <div style="height:90px"></div>
+ <div class="actionbar">${review?`<a class="btn n full" href="#review-${esc(r.id)}">${ic('check','color:var(--yellow)')}Review Claude’s draft</a>`:r.status==='Queued'?`<div class="cap" style="text-align:center">Queued. Say “process my queue” to Claude.</div>`:DONE.includes(r.status)?`<a class="btn w full" href="#sent-${esc(r.id)}">See what was sent</a>`:`<div class="cap" style="text-align:center">${esc(STXT[r.status]||r.status)}</div>`}</div>`;
+ $('#dst').onchange=async e=>{await save(r.id,{status:e.target.value},'Status set to '+e.target.value);drawDetail(id)};
+ $('#ddel').onclick=async()=>{if(!confirmDel(r))return;const {error}=await sb.from('applications').delete().eq('id',r.id);if(error)return toast('Could not delete');rows=rows.filter(x=>x.id!==r.id);location.hash='apps';toast('Deleted')};
 }
-async function loadProfile(){
- const {data}=await sb.from('profile').select('data').maybeSingle();
- const p=data?.data;
- if(!p||!Object.keys(p).length){$('prof').innerHTML='<div class="card m">Your profile will appear here once Claude adds it.</div>';return}
- $('prof').innerHTML=Object.entries(p).map(([sec,items])=>`<dl class="card"><h2 style="font-size:19px">${esc(sec)}</h2>${Object.entries(items).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('');
+let delArm=null;const confirmDel=r=>{if(delArm===r.id){delArm=null;return true}delArm=r.id;toast('Tap delete again to remove it');setTimeout(()=>delArm=null,3000);return false};
+
+function drawReview(id){const r=rows.find(x=>x.id===id);const v=$('#v-review');if(!r){location.hash='apps';return}
+ const fa=Array.isArray(r.form_answers)?r.form_answers:[];
+ const words=(r.draft_letter||'').trim().split(/\s+/).filter(Boolean).length;
+ const ok=t=>`<span class="pill" style="background:var(--green1)">${ic('check','width:14px;height:14px;color:var(--green)')}${t}</span>`;
+ v.innerHTML=`<a class="back" href="#detail-${esc(r.id)}">${ic('back','width:18px')}${esc(short(r.title))}</a>
+ <div class="stack"><h1 class="t1">${r.status==='Ready for review'?'Ready for your review':'Draft'}</h1><div class="cap" style="font-size:15px">Check it once. Claude submits only after you approve.</div></div>
+ <div class="chips">${fa.length?ok(fa.length+' fields filled'):''}${r.cv_file?ok('CV matched'):''}${words?ok(words+' words'):''}</div>
+ <div class="card stack" style="gap:10px"><span class="t2" style="font-size:17px">Letter</span><div class="letter clamp" id="lt">${esc(r.draft_letter||'No draft yet. Claude writes one when you say “process my queue”.')}</div>${r.draft_letter?'<button class="hl" style="color:var(--blue);text-align:left;font-size:14px" id="more">Read full letter</button>':''}</div>
+ ${r.cv_file?`<div class="card row"><span style="width:36px;height:36px;border-radius:10px;background:var(--blue1);display:grid;place-items:center;color:var(--blue)">${ic('file','width:18px')}</span><div class="grow"><div class="hl" style="font-size:14px;overflow-wrap:anywhere">${esc(r.cv_file)}</div><div class="cap">CV to attach</div></div></div>`:''}
+ ${fa.length?`<div class="card"><div class="over" style="margin-bottom:6px">Form answers</div>${fa.map(x=>`<div class="qa"><span class="cap">${esc(x.q)}</span><span style="font-weight:500">${esc(x.a)}</span></div>`).join('')}</div>`:''}
+ <div class="card stack hide" id="chg"><div class="over">What should Claude change?</div><textarea class="field" id="chgt" placeholder="e.g. Mention the geothermal award in the first paragraph"></textarea><button class="btn n" id="chgs">Send to Claude</button></div>
+ <div style="height:130px"></div>
+ <div class="actionbar">${r.status==='Ready for review'?`<button class="btn n full" id="ok">${ic('check','color:var(--yellow)')}Approve and submit</button><button class="btn full" id="ask" style="min-height:44px">Ask Claude for changes</button>`:`<div class="cap" style="text-align:center">${esc(STXT[r.status]||r.status)}</div>`}</div>`;
+ const m=$('#more');if(m)m.onclick=()=>{$('#lt').classList.toggle('clamp');m.textContent=$('#lt').classList.contains('clamp')?'Read full letter':'Show less'};
+ const okb=$('#ok');if(okb)okb.onclick=async()=>{okb.disabled=true;await save(r.id,{status:'Approved'},'You approved the draft');toast('Approved. Claude will submit it.');location.hash='detail-'+r.id};
+ const ask=$('#ask');if(ask)ask.onclick=()=>{$('#chg').classList.remove('hide');$('#chgt').focus()};
+ const cs=$('#chgs');if(cs)cs.onclick=async()=>{const t=$('#chgt').value.trim();if(!t)return;await save(r.id,{status:'Queued',change_request:t},'You asked for changes');toast('Sent back to Claude');location.hash='detail-'+r.id};
 }
-$('list').addEventListener('change',async e=>{const id=e.target.dataset.id;if(!id)return;
- const {error}=await sb.from('applications').update({status:e.target.value}).eq('id',id);
- const r=rows.find(x=>x.id==id);if(r&&!error)r.status=e.target.value;draw()});
-$('list').addEventListener('click',async e=>{const id=e.target.dataset.del;if(!id)return;
- const {error}=await sb.from('applications').delete().eq('id',id);if(!error){rows=rows.filter(r=>r.id!=id);draw()}});
-$('af').onsubmit=async e=>{e.preventDefault();const u=$('au').value.trim(),n=$('an').value.trim();
+
+function drawSent(id){const r=rows.find(x=>x.id===id);const v=$('#v-sent');if(!r){location.hash='apps';return}
+ const when=r.submitted_at?new Date(r.submitted_at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):null;
+ const items=[['Confirmation',r.confirmation],['CV',r.cv_file],['Letter',r.draft_letter?r.draft_letter.trim().split(/\s+/).length+' words':null]].filter(x=>x[1]);
+ v.innerHTML=`<div class="success-check">${ic('check')}</div><h1 class="t1" style="text-align:center">Sent to ${esc(short(r.title))}</h1><p class="cap" style="text-align:center;font-size:15px;margin:0">${when?'Submitted '+esc(when)+'. ':''}What was sent is saved here.</p>
+ <div class="card">${items.map(([k,v2])=>`<div class="qa" style="flex-direction:row;justify-content:space-between;gap:12px"><span class="cap">${k}</span><span style="font-weight:600;text-align:right">${esc(v2)}</span></div>`).join('')||'<div class="cap">No details saved yet.</div>'}</div>
+ <a class="btn n full" href="#home">Back to home</a>`;}
+
+function drawProfile(){const p=profile||{};const need=p['Still needed']||{};const keys=Object.keys(need);const secs=Object.keys(p).filter(k=>k!=='Still needed');
+ const total=keys.length+secs.length,pct=total?Math.round(secs.length/total*100):100;const C=2*Math.PI*26;
+ $('#v-profile').innerHTML=`<h1 class="t1">Profile</h1>
+ <div class="hero" style="cursor:default;display:flex;gap:16px;align-items:center"><svg viewBox="0 0 64 64" style="width:64px;height:64px;flex:none"><circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,.15)" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="#FFD84A" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 32 32)"/></svg><div><div class="t2" style="color:#fff">${pct}% complete</div><div style="font-size:13px;opacity:.7">${keys.length?keys.length+' things missing before forms can fill themselves':'Everything Claude needs is here'}</div></div></div>
+ ${keys.length?`<div class="card stack" style="gap:14px"><div class="over">Add these next</div>${keys.map(k=>`<div class="row" style="align-items:flex-start"><i class="dot" style="background:var(--yellow);width:10px;height:10px;border-radius:5px;margin-top:6px"></i><div class="grow"><div class="hl" style="font-size:15px">${esc(k)}</div><div class="cap">${esc(need[k])}</div></div></div>`).join('')}<div class="cap">Send these to Claude in chat and they’ll appear here.</div></div>`:''}
+ ${secs.map(sec=>`<div class="card stack" style="gap:10px"><div class="over">${esc(sec)}</div>${Object.entries(p[sec]||{}).map(([k,v2])=>`<div><div class="cap">${esc(k)}</div><div style="font-weight:500">${/^https:\/\//.test(v2)?`<a href="${esc(v2)}" target="_blank" rel="noopener">${esc(String(v2).replace('https://',''))}</a>`:esc(v2)}</div></div>`).join('')}</div>`).join('')}
+ <div class="cap" style="text-align:center">Signed in as ${esc(user?.email)}</div>`;}
+
+let atype='Job';
+$('#aty').onclick=e=>{const b=e.target.closest('button');if(!b)return;atype=b.textContent;[...$('#aty').children].forEach(x=>x.classList.toggle('on',x===b))};
+$('#paste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){$('#au').value=t.trim();toast('Link pasted')}}catch(_){toast('Long-press the box and choose Paste')}};
+$('#af').onsubmit=async e=>{e.preventDefault();const u=$('#au').value.trim(),n=$('#an').value.trim();
  const title=n||u.replace(/^https?:\/\/(www\.)?/,'').split(/[/?#]/)[0];
- const rec={title,url:/^https:\/\//.test(u)?u:null,type:$('aty').value,deadline:$('adl').value||null,status:'Queued',description:$('ad').value.trim().slice(0,20000)||null,notes:'Waiting for Claude. Say "process my queue" in chat.'};
- $('am').textContent='Saving…';
+ const rec={title,url:/^https:\/\//.test(u)?u:null,type:atype,deadline:$('#adl').value||null,status:'Queued',description:$('#ad').value.trim().slice(0,20000)||null,events:[{date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),label:'Added to the hub'}]};
  const {data,error}=await sb.from('applications').insert(rec).select().single();
- if(error){$('am').textContent='Could not save: '+error.message;return}
- rows.push(data);draw();$('af').reset();$('am').textContent='Queued. Now say “process my queue” in your Claude chat.'};
+ if(error)return toast('Could not save: '+error.message);
+ rows.push(data);$('#af').reset();atype='Job';[...$('#aty').children].forEach((x,i)=>x.classList.toggle('on',i===0));
+ toast('Queued. Say “process my queue” to Claude.');location.hash='apps';};
 
-async function show(session){
- if(!session){$('L').classList.remove('hide');$('A').classList.add('hide');return}
- $('L').classList.add('hide');$('A').classList.remove('hide');$('who').textContent='Signed in as '+session.user.email;
- load();loadProfile();
-}
-sb.auth.getSession().then(({data})=>show(data.session));
-sb.auth.onAuthStateChange((_e,s)=>show(s));
+async function save(id,patch,label){const r=rows.find(x=>x.id===id);const ev=[...(Array.isArray(r.events)?r.events:[]),{date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),label}];
+ const {data,error}=await sb.from('applications').update({...patch,events:ev}).eq('id',id).select().single();if(error){toast('Could not save');return}Object.assign(r,data);}
+async function load(){const [a,p]=await Promise.all([sb.from('applications').select('*'),sb.from('profile').select('data').maybeSingle()]);
+ if(a.error){toast('Could not load applications');return}rows=a.data||[];profile=p.data?.data||{};route();}
+
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#lm').textContent='Sending…';
+ const {error}=await sb.auth.signInWithOtp({email:$('#le').value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});
+ $('#lb').disabled=false;$('#lm').textContent=error?'Could not send: '+error.message:'Check your inbox and tap the link.'};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';location.reload()};
+function show(session){user=session?.user||null;document.body.classList.toggle('signedout',!user);$('#auth').classList.toggle('hide',!!user);$('#app').classList.toggle('hide',!user);if(user)load();}
+const t0=Date.now();
+sb.auth.getSession().then(({data})=>{setTimeout(()=>$('#splash').classList.add('gone'),Math.max(0,900-(Date.now()-t0)));show(data.session)});
+sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')show(s)});
 }
 </script>
 </body></html>
